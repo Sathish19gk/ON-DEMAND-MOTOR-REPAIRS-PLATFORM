@@ -28,7 +28,6 @@ import jakarta.validation.Valid;
 
 
 
-@CrossOrigin(origins = "*", maxAge = 3600)
 @RestController
 @RequestMapping("/api/auth")
 public class AuthController {
@@ -53,29 +52,8 @@ public class AuthController {
     @PostMapping("/signin")
     public ResponseEntity<?> authenticateUser(@Valid @RequestBody LoginRequest loginRequest) {
 
-        Authentication authentication;
-        try {
-            authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
-        } catch (org.springframework.security.authentication.BadCredentialsException ex) {
-            // Auto-register if user does not exist
-            if (!userRepository.findByEmail(loginRequest.getEmail()).isPresent()) {
-                User newUser = new User();
-                newUser.setEmail(loginRequest.getEmail());
-                newUser.setPassword(encoder.encode(loginRequest.getPassword()));
-                newUser.setFullName(loginRequest.getEmail().split("@")[0]);
-                newUser.setRole(Role.CUSTOMER);
-                newUser.setCreatedAt(LocalDateTime.now());
-                newUser.setUpdatedAt(LocalDateTime.now());
-                userRepository.save(newUser);
-                // Retry authentication after registration
-                authentication = authenticationManager.authenticate(
-                        new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
-            } else {
-                throw ex;
-            }
-        }
-
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(loginRequest.getEmail(), loginRequest.getPassword()));
 
         SecurityContextHolder.getContext().setAuthentication(authentication);
         String jwt = jwtUtils.generateJwtToken(authentication);
@@ -104,7 +82,8 @@ public class AuthController {
         user.setPassword(encoder.encode(signUpRequest.getPassword()));
         user.setFullName(signUpRequest.getFullName());
         user.setPhoneNumber(signUpRequest.getPhoneNumber());
-        user.setRole(signUpRequest.getRole() != null ? signUpRequest.getRole() : Role.CUSTOMER);
+        // Never allow self-assigning ADMIN; only CUSTOMER or MECHANIC via signup.
+        user.setRole(signUpRequest.getRole() == Role.MECHANIC ? Role.MECHANIC : Role.CUSTOMER);
         user.setCreatedAt(LocalDateTime.now());
         user.setUpdatedAt(LocalDateTime.now());
 

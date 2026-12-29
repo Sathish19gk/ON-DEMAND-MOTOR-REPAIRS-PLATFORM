@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
 import { CheckCircle, Circle, MessageSquare, Wrench, ShieldAlert, Phone, MapPin, Navigation, Clock, User, ArrowRight } from 'lucide-react';
-import api from '../api/axios';
+import api from '../api/apiClient';
 
 const JobTracking = () => {
     const navigate = useNavigate();

@@ -23,7 +23,6 @@ import com.roadsideassist.repository.UserRepository;
  */
 @RestController
 @RequestMapping("/api/db-control")
-@CrossOrigin(origins = "*")
 public class DatabaseControlController {
 
 

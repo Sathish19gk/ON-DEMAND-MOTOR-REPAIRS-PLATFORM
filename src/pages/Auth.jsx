@@ -31,32 +31,6 @@ const Auth = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     try {
-      // DEV BYPASS: If using the test email, just log in locally if backend is unavailable or for speed
-      if (formData.email === 'sathishkulanthaisamy@gmail.com') {
-        try {
-          const user = await login(formData.email, formData.password);
-          if (user.role === 'customer') navigate('/request');
-          else navigate('/mechanic-dashboard');
-          return;
-        } catch (err) {
-          console.warn('Backend login failed, using bypass for test user', err);
-          // Manual bypass
-          const userData = {
-            id: 'dev_user_1',
-            email: formData.email,
-            name: 'Sathish Kulanthaisamy',
-            role: role
-          };
-          localStorage.setItem('user', JSON.stringify(userData));
-          localStorage.setItem('token', 'mock_token_for_dev');
-          
-          if (role === 'customer') navigate('/request');
-          else navigate('/mechanic-dashboard');
-          window.location.reload(); // Force refresh to pick up localstorage in AppContext
-          return;
-        }
-      }
-
       if (isSignup) {
         await signup({ ...formData, role: role.toUpperCase() });
         const user = await login(formData.email, formData.password);
@@ -204,7 +178,7 @@ const Auth = () => {
                 </div>
 
                 <a 
-                  href="http://localhost:8081/oauth2/authorization/google" 
+                  href={`${import.meta.env.VITE_BACKEND_URL || 'http://localhost:8081'}/oauth2/authorization/google`} 
                   className="w-full h-16 flex items-center justify-center gap-3 bg-surface-container-highest hover:bg-surface-container-high border border-surface-container-highest rounded-2xl font-bold transition-all"
                 >
                   <svg className="w-6 h-6" viewBox="0 0 24 24">

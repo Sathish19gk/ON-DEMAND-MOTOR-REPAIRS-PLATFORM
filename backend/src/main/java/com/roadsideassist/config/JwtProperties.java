@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 @ConfigurationProperties(prefix = "roadsideassist.app")
 public class JwtProperties {
-    private String jwtSecret = "mysupersecretkeywithatleast256bitsrequiredbythelibrary";
+    private String jwtSecret = ""; // set via JWT_SECRET env var
     private int jwtExpirationMs = 86400000;
     private String frontendUrl = "http://localhost:5173";
 

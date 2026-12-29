@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useApp } from '../context/AppContext';
-import api from '../api/axios';
+import api from '../api/apiClient';
 import {
   Navigation, Phone, MessageSquare, Star, ShieldCheck,
   Zap, Clock, MapPin, ChevronRight, Wifi, CheckCircle,

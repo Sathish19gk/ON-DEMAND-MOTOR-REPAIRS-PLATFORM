@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
-import api from '../api/axios';
+import api from '../api/apiClient';
 
 const AppContext = createContext();
 
@@ -135,7 +135,7 @@ export const AppProvider = ({ children }) => {
     setLoading(true);
     try {
       const response = await api.post('/auth/signin', { email, password });
-      const { token, id, email: userEmail, role, fullName } = response.data;
+      const { accessToken: token, id, email: userEmail, role, fullName } = response.data;
       
       const userData = {
         id,
