@@ -1,0 +1,105 @@
+/* Standard CSS @imports must be at the very top */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Manrope", sans-serif;
+  --font-body: "Inter", sans-serif;
+  
+  /* Core Colors */
+  --color-primary: #00288e;
+  --color-on-primary: #ffffff;
+  --color-primary-container: #1e40af;
+  --color-on-primary-container: #a8b8ff;
+  
+  --color-secondary: #855300;
+  --color-on-secondary: #ffffff;
+  --color-secondary-container: #fea619;
+  --color-on-secondary-container: #684000;
+  
+  --color-surface: #f8f9fb;
+  --color-on-surface: #191c1e;
+  
+  --color-surface-lowest: #ffffff;
+  --color-surface-low: #f3f4f6;
+  --color-surface-container: #edeef0;
+  --color-surface-high: #e7e8ea;
+  --color-surface-highest: #e1e2e4;
+
+  /* Custom Elevation */
+  --shadow-ambient: 0 20px 40px rgba(25, 28, 30, 0.06);
+}
+
+@layer base {
+  body {
+    @apply font-body bg-surface text-on-surface antialiased leading-relaxed;
+  }
+  
+  h1, h2, h3, h4, .display-text {
+    @apply font-display font-extrabold tracking-tight;
+  }
+}
+
+@layer components {
+  .section-pad {
+    @apply py-16 px-6 lg:px-12 max-w-7xl mx-auto w-full;
+  }
+  
+  .standard-card {
+    @apply bg-surface-lowest rounded-2xl p-8 shadow-ambient transition-all duration-300;
+  }
+  
+  .glass-nav {
+    @apply sticky top-0 z-50 bg-primary-container/85 backdrop-blur-xl transition-all duration-300;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-8 py-4 bg-linear-to-br from-primary to-primary-container text-white rounded-xl font-semibold transition-transform hover:-translate-y-0.5 active:scale-95;
+  }
+
+  /* No-Line boundaries through space and color */
+  /* Custom Animation Keyframes */
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slideInFromLeft {
+    from { transform: translateX(-20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes slideInFromRight {
+    from { transform: translateX(20px); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+  @keyframes slideInFromTop {
+    from { transform: translateY(-20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes slideInFromBottom {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes zoomIn {
+    from { transform: scale(0.95); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+  }
+
+  .animate-in {
+    animation-duration: 0.5s;
+    animation-fill-mode: forwards;
+  }
+  .fade-in { animation-name: fadeIn; }
+  .slide-in-from-left { animation-name: slideInFromLeft; }
+  .slide-in-from-right { animation-name: slideInFromRight; }
+  .slide-in-from-top { animation-name: slideInFromTop; }
+  .slide-in-from-bottom { animation-name: slideInFromBottom; }
+  .zoom-in-95 { animation-name: zoomIn; }
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-8deg); }
+    50% { transform: rotate(8deg); }
+  }
+  .animate-wiggle {
+    animation: wiggle 0.6s ease-in-out infinite;
+  }
+}
